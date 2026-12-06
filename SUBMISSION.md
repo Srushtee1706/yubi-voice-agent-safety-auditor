@@ -7,7 +7,7 @@
 
 ## 1. Problem Definition
 
-The objective is to build a validation framework that audits autonomous voice-agent conversations for safety violations and policy breaches. The system must process conversation transcripts, extract meaningful events, verify five safety invariants, handle uncertainty, and maintain tamper-evident audit records. It must also demonstrate correctness through automated and adversarial testing.
+The objective is to build a validation framework that audits autonomous voice-agent conversations for safety violations and policy breaches. The system processes conversation transcripts, extracts meaningful events, verifies five safety invariants, handles uncertainty, and maintains tamper-evident audit records. It also demonstrates correctness through automated and adversarial testing.
 
 ## 2. Solution Approach with Use Case
 
@@ -22,16 +22,15 @@ The system accepts JSONL conversation transcripts through a command-line interfa
 7. **Evaluation:** Runs automated tests and adversarial mutations to examine system behaviour.
 8. **Reporting:** Produces verification results and audit evidence.
 
-**Design decisions:** Rule-based extraction was selected for explainability and deterministic behaviour. A classifier interface allows future integration of ML-based extraction. A modular monolithic architecture keeps deployment and testing straightforward. Hash chaining and HMAC checkpoints provide verifiable audit integrity without introducing blockchain complexity.
+**Design decisions:** Rule-based extraction was selected for explainability and deterministic behaviour. A classifier interface provides an extension point for future ML-based extraction. A modular monolithic architecture keeps deployment, debugging, and testing straightforward. Hash chaining and HMAC checkpoints provide verifiable audit integrity without introducing blockchain complexity.
 
 ## 3. User Interface Design
 
-The application uses a command-line interface.
+The application provides a command-line interface for processing transcript files and generating audit outputs.
 
-Example execution:
+**Example execution:**
 
 ```bash
-java -jar yubi-voice-auditor.jar
 java -jar yubi-voice-auditor.jar conversations.jsonl audit-output/
 ```
 
