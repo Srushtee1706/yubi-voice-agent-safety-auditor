@@ -5,7 +5,7 @@
 **Candidate Name:** Srushtee Abhijit Patil 
 **Institution & Roll Identifier:** Vellore Institute of Technology AP | 23BCE7553
 **Roll Identifier:** 23bce7553
-**GitHub Repository Link:** [Repository URL]  
+**GitHub Repository Link:** [https://github.com/Srushtee1706/yubi-voice-agent-safety-auditor]  
 **Target Commit Hash:** [Exact SHA]  
 
 ---
