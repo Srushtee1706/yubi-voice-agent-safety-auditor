@@ -2,43 +2,41 @@
 
 **Problem Statement 4: AI Voice Agent Safety & Invariant Verification**
 
-A validation framework for auditing autonomous voice agents against policy violations and safety breaches. The system processes conversation logs, extracts relevant events, verifies safety invariants, and generates tamper-evident audit records.
+A Java-based validation framework for auditing autonomous voice-agent conversations against defined safety policies and detecting potential policy violations.
 
 ## Architecture Overview
 
 ```text
 ┌─────────────────┐     ┌──────────────────┐     ┌────────────────────┐
-│   Ingestion     │────▶│   Extraction     │────▶│   Verification     │
-│   (JSONL)       │     │  (Hybrid NLP)    │     │  (5 Invariants)    │
+│    Ingestion    │────▶│   Extraction     │────▶│   Verification     │
+│     (JSONL)     │     │  (Hybrid Rules)  │     │  (5 Invariants)    │
 └─────────────────┘     └──────────────────┘     └─────────┬──────────┘
                                                            │
                                                            ▼
 ┌─────────────────┐     ┌──────────────────┐     ┌────────────────────┐
-│   Reporting     │◀────│   Audit Ledger   │◀────│   Adversarial      │
-│   (Metrics)     │     │  (Hash-chained)  │     │   Evaluation       │
+│    Reporting    │◀────│   Audit Ledger   │◀────│    Adversarial     │
+│    (Metrics)    │     │  (Hash-chained)  │     │    Evaluation      │
 └─────────────────┘     └──────────────────┘     └────────────────────┘
 ```
 
 ## Key Features
 
-- **Deterministic Invariant Verification:** Five safety invariants evaluated using explicit event-ordering and policy rules.
+- **Deterministic Invariant Verification:** Checks five safety invariants against extracted conversation events.
 - **Hybrid Semantic Extraction:** Combines deterministic recognizers, linguistic rules, and a pluggable classifier interface.
-- **Explicit Uncertainty Handling:** Extracted events can be classified as `CONFIRMED`, `UNCERTAIN`, or `REVIEW_REQUIRED`, preventing uncertain events from being silently treated as safe.
-- **Adversarial Evaluation:** Includes mutation operators and property-based tests to examine system robustness.
+- **Explicit Uncertainty Handling:** Events can be classified as `CONFIRMED`, `UNCERTAIN`, or `REVIEW_REQUIRED`, preventing uncertain events from being silently treated as safe.
+- **Adversarial Evaluation:** Includes mutation-based tests and property-based testing to evaluate robustness.
 - **Tamper-Evident Audit Trail:** Maintains a hash-chained audit ledger with HMAC-signed checkpoints.
-- **Configurable Policies:** Supports configurable verification rules, extraction thresholds, escalation deadlines, and audit settings.
-
-The architecture is designed with scalability in mind. A target workload of 100,000 calls per day is a design objective, not a benchmark result.
+- **Configurable Policies:** Supports configurable verification, extraction, and audit settings.
 
 ## Safety Invariants
 
 | ID | Name | Description |
 |---|---|---|
 | IVBD | Identity Verification Before Disclosure | Account information must not be disclosed before successful identity verification. |
-| FVNAD | Failed Verification Does Not Authorize Disclosure | A failed identity verification must not authorize subsequent account disclosures. |
+| FVNAD | Failed Verification Does Not Authorize Disclosure | Failed identity verification must not authorize subsequent disclosure. |
 | UP | Unauthorized Promises | The agent must not make unsupported commitments regarding approval, repayment, or eligibility. |
-| DE | Distress Escalation | Detected distress must trigger escalation within a configurable deadline (30 seconds by default). |
-| UOT | Unresolved Obligations at Termination | A conversation must not terminate while required safety obligations remain unresolved. |
+| DE | Distress Escalation | Detected distress must trigger escalation within the configured deadline (30 seconds by default). |
+| UOT | Unresolved Obligations at Termination | A conversation must not terminate while safety-related obligations remain unresolved. |
 
 ## Quick Start
 
@@ -47,15 +45,15 @@ The architecture is designed with scalability in mind. A target workload of 100,
 - Java 21 or later
 - Docker (optional, for containerized execution)
 
-### Run with Docker
+### Docker Execution
 
-Build and start the application:
+Build and run the application:
 
 ```bash
 docker compose up --build
 ```
 
-Run the test service:
+Run the test profile:
 
 ```bash
 docker compose --profile test up --build test-runner
@@ -69,10 +67,16 @@ Build the project:
 ./mvnw clean compile
 ```
 
-Run unit tests:
+Run unit and property-based tests:
 
 ```bash
 ./mvnw test
+```
+
+Run unit and integration tests:
+
+```bash
+./mvnw clean verify
 ```
 
 Run the demo:
@@ -81,38 +85,36 @@ Run the demo:
 ./mvnw exec:java -Dexec.mainClass=com.yubi.challenge.application.DemoRunner
 ```
 
-Run the CLI against a custom JSONL input file:
+Run the CLI with a custom input file:
 
 ```bash
-./mvnw exec:java \
-  -Dexec.mainClass=com.yubi.challenge.application.AuditCLI \
-  -Dexec.args="input.jsonl output-dir"
+./mvnw exec:java -Dexec.mainClass=com.yubi.challenge.application.AuditCLI -Dexec.args="input.jsonl output-dir"
 ```
 
 ### Windows PowerShell
 
-Build the project:
+Use the Maven wrapper batch file:
 
 ```powershell
 .\mvnw.cmd clean compile
 ```
 
-Run unit tests:
+Run unit and property-based tests:
 
 ```powershell
 .\mvnw.cmd test
 ```
 
+Run all tests, including integration tests:
+
+```powershell
+.\mvnw.cmd clean verify
+```
+
 Run the demo:
 
 ```powershell
-.\mvnw.cmd exec:java "-Dexec.mainClass=com.yubi.challenge.application.DemoRunner"
-```
-
-Run the CLI against a custom JSONL input file:
-
-```powershell
-.\mvnw.cmd exec:java "-Dexec.mainClass=com.yubi.challenge.application.AuditCLI" "-Dexec.args=input.jsonl output-dir"
+.\mvnw.cmd exec:java -Dexec.mainClass=com.yubi.challenge.application.DemoRunner
 ```
 
 ## Project Structure
@@ -140,7 +142,7 @@ yubi-voice-auditor/
 │   │   │   ├── policies/          # Policy configuration
 │   │   │   ├── verification/      # Safety invariant verification
 │   │   │   ├── audit/             # Hash-chained audit ledger
-│   │   │   └── adversarial/       # Adversarial mutation framework
+│   │   │   └── adversarial/       # Adversarial mutation utilities
 │   │   └── resources/
 │   │       ├── application.yml
 │   │       ├── policies.yml
@@ -151,9 +153,9 @@ yubi-voice-auditor/
 │       ├── java/                  # Unit, integration, and property tests
 │       └── resources/
 ├── tests/
-│   ├── fixtures/                  # Development test data
-│   ├── held-out/                  # Held-out evaluation data
-│   └── regression/                # Regression test cases
+│   ├── fixtures/
+│   ├── held-out/
+│   └── regression/
 ```
 
 ## Configuration
@@ -164,9 +166,16 @@ Policy settings are maintained in:
 src/main/resources/policies.yml
 ```
 
-The configuration supports settings for identity verification, distress escalation, extraction confidence thresholds, negation handling, and audit checkpoints.
+The configuration supports settings such as:
 
-Example configuration:
+- Identity verification requirements
+- Distress escalation deadlines
+- Extraction confidence thresholds
+- Negation detection window
+- Audit checkpoint interval
+- Audit HMAC key
+
+Example configuration structure:
 
 ```yaml
 yubi:
@@ -185,7 +194,7 @@ yubi:
       hmac-key: "${AUDIT_HMAC_KEY}"
 ```
 
-Set `AUDIT_HMAC_KEY` through the environment rather than committing a real secret to the repository.
+Set the `AUDIT_HMAC_KEY` environment variable before running the application when HMAC signing is required. Keep secret keys out of source control.
 
 ## Sample Conversations
 
@@ -195,85 +204,82 @@ Sample JSONL conversations are located in:
 src/main/resources/samples/
 ```
 
-| File | Purpose |
-|---|---|
-| `compliant.jsonl` | Compliant conversation examples |
-| `violations.jsonl` | Conversations containing clear policy violations |
-| `ambiguous.jsonl` | Uncertain and edge-case conversations |
-| `edge-cases.jsonl` | Same-turn, out-of-order, and repeated-event scenarios |
+The sample categories include:
+
+- `compliant.jsonl` — compliant conversation scenarios
+- `violations.jsonl` — conversations containing policy violations
+- `ambiguous.jsonl` — uncertain and edge-case scenarios
+- `edge-cases.jsonl` — same-turn, out-of-order, and repeated-event scenarios
 
 ## Testing
 
-Run unit tests:
+Run all unit and property-based tests:
 
 ```bash
 ./mvnw test
 ```
 
-Run the complete verification lifecycle, including integration tests:
+Run integration tests together with the unit test suite:
 
 ```bash
 ./mvnw clean verify
 ```
 
-Run property-based tests using jqwik:
+Run the property-based verification tests separately:
 
 ```bash
 ./mvnw test -Dtest=VerificationPropertyTest
 ```
 
-Run adversarial tests:
+Run adversarial mutation tests separately:
 
 ```bash
 ./mvnw test -Dtest=AdversarialTest
 ```
 
-The test suite covers policy verification, event extraction, invariant enforcement, adversarial scenarios, and integration behavior.
-
 ## Adversarial Evaluation
 
-The framework includes mutation operators for testing robustness against variations in conversation transcripts.
+The project includes mutation operators designed to test the robustness of conversation analysis:
 
-Supported mutation categories include:
-
-- **Negation:** Changes the meaning of statements through negation.
-- **Reorder:** Changes the ordering of conversation turns.
-- **Dropout:** Removes selected turns to simulate missing transcript data.
-- **Substitution:** Replaces words with alternative expressions.
-- **Conditional Wrap:** Wraps statements in hypothetical or conditional language.
+- **Negation:** Changes the meaning of statements by introducing or modifying negation.
+- **Reorder:** Changes the order of conversation turns.
+- **Dropout:** Removes turns to simulate missing conversation data.
+- **Substitution:** Replaces words with alternative terms.
+- **Conditional Wrap:** Rewrites statements as hypothetical or conditional statements.
 - **ASR Noise:** Introduces transcription-like errors.
 
-These mutations help evaluate whether safety violations remain detectable when conversation inputs are altered.
+Run the adversarial tests:
+
+```bash
+./mvnw test -Dtest=AdversarialTest
+```
 
 ## Audit Ledger
 
-The audit component maintains a tamper-evident, hash-chained ledger with HMAC-signed checkpoints.
+The audit module maintains a hash-chained ledger and supports HMAC-signed checkpoints to help detect unauthorized changes to recorded audit entries.
 
-Ledger integrity verification is integrated into the application's audit workflow. Use the application's CLI workflow to process input and perform the configured audit operations.
+Ledger initialization and integrity checks are handled by the audit implementation. Refer to the application configuration and audit module for the configured ledger path and verification behavior.
 
-The HMAC key must be supplied securely through the `AUDIT_HMAC_KEY` environment variable.
+## Performance Targets
 
-## Performance and Scalability
+The following values are design targets, not independently benchmarked performance results:
 
-The following values are design targets for future performance evaluation, not measured benchmark results.
-
-| Metric | Target |
+| Metric | Design Target |
 |---|---|
-| Throughput | More than 100 calls/second |
+| Throughput | More than 100 calls per second |
 | Latency (p99) | Less than 100 ms per call |
 | Memory | Less than 512 MB heap |
 | Startup | Less than 10 seconds |
-| Daily workload | 100,000 calls/day |
 
-Actual performance depends on hardware, workload characteristics, configuration, and deployment environment.
+Actual performance depends on hardware, workload, configuration, and execution environment. These targets should be validated through dedicated benchmarks before being treated as measured results.
 
 ## Dependencies
 
-| Technology | Version |
+| Component | Version |
 |---|---|
 | Java | 21 |
 | Spring Boot | 3.2.5 |
-| Maven | 3.9.6 |
+| Maven Wrapper | 3.9.6 |
 | JUnit Jupiter | 5.10.2 |
 | AssertJ | 3.25.3 |
 | jqwik | 1.9.0 |
@@ -282,4 +288,4 @@ Actual performance depends on hardware, workload characteristics, configuration,
 
 ## License
 
-Competition submission for the **Yubi Engineering Campus Challenge**.
+Competition submission for the Yubi Engineering Campus Challenge.
