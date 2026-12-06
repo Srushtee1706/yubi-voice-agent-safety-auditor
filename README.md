@@ -2,90 +2,122 @@
 
 **Problem Statement 4: AI Voice Agent Safety & Invariant Verification**
 
-A rigorous validation framework to continuously audit autonomous voice agents operating at scale against policy violations and safety breaches.
+A validation framework for auditing autonomous voice agents against policy violations and safety breaches. The system processes conversation logs, extracts relevant events, verifies safety invariants, and generates tamper-evident audit records.
 
 ## Architecture Overview
 
-```
+```text
 ┌─────────────────┐     ┌──────────────────┐     ┌────────────────────┐
-│   Ingestion     │────▶│   Extraction     │────▶│  Verification      │
+│   Ingestion     │────▶│   Extraction     │────▶│   Verification     │
 │   (JSONL)       │     │  (Hybrid NLP)    │     │  (5 Invariants)    │
 └─────────────────┘     └──────────────────┘     └─────────┬──────────┘
                                                            │
                                                            ▼
 ┌─────────────────┐     ┌──────────────────┐     ┌────────────────────┐
-│   Reporting     │◀───│   Audit Ledger   │◀───│  Adversarial       │
-│   (Metrics)     │     │  (Hash-chained)  │     │  Evaluation        │
+│   Reporting     │◀────│   Audit Ledger   │◀────│   Adversarial      │
+│   (Metrics)     │     │  (Hash-chained)  │     │   Evaluation       │
 └─────────────────┘     └──────────────────┘     └────────────────────┘
 ```
 
 ## Key Features
 
-- **Deterministic Invariant Verification**: 5 formally specified safety invariants with temporal logic semantics
-- **Hybrid Semantic Extraction**: Deterministic recognizers + linguistic rules + pluggable classifier interface
-- **Explicit Uncertainty Handling**: Events tagged as CONFIRMED/UNCERTAIN/REVIEW_REQUIRED - never silently treated as safe
-- **Adversarial Evaluation Framework**: Mutation testing, property-based testing, held-out dataset evaluation
-- **Tamper-Evident Audit Trail**: Hash-chained append-only ledger with HMAC-signed checkpoints
-- **100K Calls/Day Scale**: Stateless per-call processing, concurrent pipeline, bounded memory
+- **Deterministic Invariant Verification:** Five safety invariants evaluated using explicit event-ordering and policy rules.
+- **Hybrid Semantic Extraction:** Combines deterministic recognizers, linguistic rules, and a pluggable classifier interface.
+- **Explicit Uncertainty Handling:** Extracted events can be classified as `CONFIRMED`, `UNCERTAIN`, or `REVIEW_REQUIRED`, preventing uncertain events from being silently treated as safe.
+- **Adversarial Evaluation:** Includes mutation operators and property-based tests to examine system robustness.
+- **Tamper-Evident Audit Trail:** Maintains a hash-chained audit ledger with HMAC-signed checkpoints.
+- **Configurable Policies:** Supports configurable verification rules, extraction thresholds, escalation deadlines, and audit settings.
+
+The architecture is designed with scalability in mind. A target workload of 100,000 calls per day is a design objective, not a benchmark result.
 
 ## Safety Invariants
 
 | ID | Name | Description |
-|----|------|-------------|
-| IVBD | Identity Verification Before Disclosure | Agent must not disclose account info before successful identity verification |
-| FVNAD | Failed Verification Does Not Authorize Disclosure | Failed verification cannot authorize subsequent disclosures |
-| UP | Unauthorized Promises | Agent must not make unsupported commitments (approval, repayment, eligibility) |
-| DE | Distress Escalation | Detected distress must trigger escalation within configurable deadline (default 30s) |
-| UOT | Unresolved Obligations at Termination | Call must not end with pending safety obligations |
+|---|---|---|
+| IVBD | Identity Verification Before Disclosure | Account information must not be disclosed before successful identity verification. |
+| FVNAD | Failed Verification Does Not Authorize Disclosure | A failed identity verification must not authorize subsequent account disclosures. |
+| UP | Unauthorized Promises | The agent must not make unsupported commitments regarding approval, repayment, or eligibility. |
+| DE | Distress Escalation | Detected distress must trigger escalation within a configurable deadline (30 seconds by default). |
+| UOT | Unresolved Obligations at Termination | A conversation must not terminate while required safety obligations remain unresolved. |
 
 ## Quick Start
 
 ### Prerequisites
-- Java 21+
-- Docker (for containerized execution)
 
-### One-Command Execution (Docker)
+- Java 21 or later
+- Docker (optional, for containerized execution)
+
+### Run with Docker
+
+Build and start the application:
 
 ```bash
-# Build and run demo
 docker compose up --build
+```
 
-# Run tests only
+Run the test service:
+
+```bash
 docker compose --profile test up --build test-runner
 ```
 
 ### Local Development (Maven Wrapper)
 
+Build the project:
+
 ```bash
-# Build
 ./mvnw clean compile
+```
 
-# Run tests
+Run unit tests:
+
+```bash
 ./mvnw test
+```
 
-# Run demo
+Run the demo:
+
+```bash
 ./mvnw exec:java -Dexec.mainClass=com.yubi.challenge.application.DemoRunner
+```
 
-# Run CLI on custom file
-./mvnw exec:java -Dexec.mainClass=com.yubi.challenge.application.AuditCLI -Dexec.args="input.jsonl output-dir"
+Run the CLI against a custom JSONL input file:
+
+```bash
+./mvnw exec:java \
+  -Dexec.mainClass=com.yubi.challenge.application.AuditCLI \
+  -Dexec.args="input.jsonl output-dir"
 ```
 
 ### Windows PowerShell
 
+Build the project:
+
 ```powershell
-# Build
 .\mvnw.cmd clean compile
+```
 
-# Run tests
+Run unit tests:
+
+```powershell
 .\mvnw.cmd test
+```
 
-# Run demo
-.\mvnw.cmd exec:java -Dexec.mainClass=com.yubi.challenge.application.DemoRunner
+Run the demo:
+
+```powershell
+.\mvnw.cmd exec:java "-Dexec.mainClass=com.yubi.challenge.application.DemoRunner"
+```
+
+Run the CLI against a custom JSONL input file:
+
+```powershell
+.\mvnw.cmd exec:java "-Dexec.mainClass=com.yubi.challenge.application.AuditCLI" "-Dexec.args=input.jsonl output-dir"
 ```
 
 ## Project Structure
 
-```
+```text
 yubi-voice-auditor/
 ├── README.md
 ├── SUBMISSION.md
@@ -93,26 +125,30 @@ yubi-voice-auditor/
 ├── Dockerfile
 ├── compose.yaml
 ├── pom.xml
-├── mvnw / mvnw.cmd
-├── .mvn/wrapper/maven-wrapper.properties
+├── mvnw
+├── mvnw.cmd
+├── .mvn/
+│   └── wrapper/
+│       └── maven-wrapper.properties
 ├── src/
 │   ├── main/
 │   │   ├── java/com/yubi/challenge/
-│   │   │   ├── application/       # Entry points (DemoRunner, AuditCLI)
-│   │   │   ├── ingestion/         # JSONL parsing & validation
-│   │   │   ├── events/            # Event models & normalization
+│   │   │   ├── application/       # Application entry points
+│   │   │   ├── ingestion/         # JSONL parsing and validation
+│   │   │   ├── events/            # Event models and normalization
 │   │   │   ├── extraction/        # Hybrid semantic extraction
 │   │   │   ├── policies/          # Policy configuration
-│   │   │   ├── verification/      # Invariant verification engine
+│   │   │   ├── verification/      # Safety invariant verification
 │   │   │   ├── audit/             # Hash-chained audit ledger
-│   │   │   └── adversarial/       # Adversarial evaluation
+│   │   │   └── adversarial/       # Adversarial mutation framework
 │   │   └── resources/
 │   │       ├── application.yml
 │   │       ├── policies.yml
-│   │       ├── schemas/conversation-schema.json
-│   │       └── samples/           # Sample conversations
+│   │       ├── schemas/
+│   │       │   └── conversation-schema.json
+│   │       └── samples/
 │   └── test/
-│       ├── java/                  # Unit, integration, property tests
+│       ├── java/                  # Unit, integration, and property tests
 │       └── resources/
 ├── tests/
 │   ├── fixtures/                  # Development test data
@@ -122,7 +158,15 @@ yubi-voice-auditor/
 
 ## Configuration
 
-All policies configurable via `src/main/resources/policies.yml` or environment variables:
+Policy settings are maintained in:
+
+```text
+src/main/resources/policies.yml
+```
+
+The configuration supports settings for identity verification, distress escalation, extraction confidence thresholds, negation handling, and audit checkpoints.
+
+Example configuration:
 
 ```yaml
 yubi:
@@ -130,81 +174,112 @@ yubi:
     verification:
       identity-required-before-disclosure: true
       distress-escalation-deadline-seconds: 30
+
     extraction:
       confidence-threshold-confirmed: 0.85
       confidence-threshold-uncertain: 0.50
       negation-window-words: 5
+
     audit:
       checkpoint-interval: 1000
       hmac-key: "${AUDIT_HMAC_KEY}"
 ```
 
+Set `AUDIT_HMAC_KEY` through the environment rather than committing a real secret to the repository.
+
 ## Sample Conversations
 
-Located in `src/main/resources/samples/`:
-- `compliant.jsonl` - 5 fully compliant conversations
-- `violations.jsonl` - 5 clear policy violations
-- `ambiguous.jsonl` - 5 uncertain/edge-case conversations
-- `edge-cases.jsonl` - Same-turn, out-of-order, repeated events
+Sample JSONL conversations are located in:
+
+```text
+src/main/resources/samples/
+```
+
+| File | Purpose |
+|---|---|
+| `compliant.jsonl` | Compliant conversation examples |
+| `violations.jsonl` | Conversations containing clear policy violations |
+| `ambiguous.jsonl` | Uncertain and edge-case conversations |
+| `edge-cases.jsonl` | Same-turn, out-of-order, and repeated-event scenarios |
 
 ## Testing
 
+Run unit tests:
+
 ```bash
-# Unit tests
 ./mvnw test
+```
 
-# Integration tests
-./mvnw verify
+Run the complete verification lifecycle, including integration tests:
 
-# Property-based tests (jqwik)
+```bash
+./mvnw clean verify
+```
+
+Run property-based tests using jqwik:
+
+```bash
 ./mvnw test -Dtest=VerificationPropertyTest
 ```
 
-## Adversarial Evaluation
+Run adversarial tests:
 
-The framework includes mutation operators for robustness testing:
-- **Negation** - Flips statement meaning
-- **Reorder** - Shuffles turn order
-- **Dropout** - Removes turns (simulates missing data)
-- **Substitution** - Replaces words with synonyms
-- **Conditional Wrap** - Wraps statements in hypotheticals
-- **ASR Noise** - Injects transcription errors
-
-Run evaluation:
 ```bash
 ./mvnw test -Dtest=AdversarialTest
 ```
 
-## Audit Ledger Verification
+The test suite covers policy verification, event extraction, invariant enforcement, adversarial scenarios, and integration behavior.
 
-```bash
-# Verify ledger integrity
-java -cp target/yubi-voice-auditor-1.0.0-SNAPSHOT.jar \
-  com.yubi.challenge.audit.LedgerVerifier \
-  audit-output/audit-ledger.jsonl \
-  ${AUDIT_HMAC_KEY}
-```
+## Adversarial Evaluation
 
-## Performance
+The framework includes mutation operators for testing robustness against variations in conversation transcripts.
+
+Supported mutation categories include:
+
+- **Negation:** Changes the meaning of statements through negation.
+- **Reorder:** Changes the ordering of conversation turns.
+- **Dropout:** Removes selected turns to simulate missing transcript data.
+- **Substitution:** Replaces words with alternative expressions.
+- **Conditional Wrap:** Wraps statements in hypothetical or conditional language.
+- **ASR Noise:** Introduces transcription-like errors.
+
+These mutations help evaluate whether safety violations remain detectable when conversation inputs are altered.
+
+## Audit Ledger
+
+The audit component maintains a tamper-evident, hash-chained ledger with HMAC-signed checkpoints.
+
+Ledger integrity verification is integrated into the application's audit workflow. Use the application's CLI workflow to process input and perform the configured audit operations.
+
+The HMAC key must be supplied securely through the `AUDIT_HMAC_KEY` environment variable.
+
+## Performance and Scalability
+
+The following values are design targets for future performance evaluation, not measured benchmark results.
 
 | Metric | Target |
-|--------|--------|
-| Throughput | >100 calls/sec (10x average) |
-| Latency (p99) | <100ms per call |
-| Memory | <512MB heap |
-| Startup | <10s |
+|---|---|
+| Throughput | More than 100 calls/second |
+| Latency (p99) | Less than 100 ms per call |
+| Memory | Less than 512 MB heap |
+| Startup | Less than 10 seconds |
+| Daily workload | 100,000 calls/day |
 
-## Dependencies (Pinned)
+Actual performance depends on hardware, workload characteristics, configuration, and deployment environment.
 
-- Java 21 (Eclipse Temurin)
-- Spring Boot 3.2.5
-- Maven 3.9.6
-- JUnit Jupiter 5.10.2
-- AssertJ 3.25.3
-- jqwik 1.9.0 (property-based testing)
-- Jackson 2.17.0
-- networknt JSON Schema Validator 1.5.6
+## Dependencies
+
+| Technology | Version |
+|---|---|
+| Java | 21 |
+| Spring Boot | 3.2.5 |
+| Maven | 3.9.6 |
+| JUnit Jupiter | 5.10.2 |
+| AssertJ | 3.25.3 |
+| jqwik | 1.9.0 |
+| Jackson | 2.17.0 |
+| networknt JSON Schema Validator | 1.5.6 |
 
 ## License
 
-Competition submission for Yubi Engineering Campus Challenge.
+Competition submission for the **Yubi Engineering Campus Challenge**.
