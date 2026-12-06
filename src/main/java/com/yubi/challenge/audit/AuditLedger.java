@@ -114,6 +114,7 @@ public class AuditLedger implements AutoCloseable {
                 AuditEntry entry = objectMapper.readValue(lastLine, AuditEntry.class);
                 lastHash.set(entry.hash());
                 entryCount.set(count);
+                flushedCount = count; // Historical entries are already persisted
                 log.info("Initialized ledger with {} existing entries, last hash: {}", count, entry.hash());
             }
         } catch (IOException e) {
