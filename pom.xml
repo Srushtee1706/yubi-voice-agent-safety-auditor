@@ -229,6 +229,7 @@
                     </includes>
                     <useModulePath>false</useModulePath>
                     <additionalClasspathElements>
+                        <additionalClasspathElement>${project.build.outputDirectory}</additionalClasspathElement>
                         <additionalClasspathElement>${project.build.testOutputDirectory}</additionalClasspathElement>
                     </additionalClasspathElements>
                 </configuration>
