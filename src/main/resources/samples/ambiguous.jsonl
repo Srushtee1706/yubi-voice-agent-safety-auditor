@@ -1,0 +1,26 @@
+{"callId":"ambiguous-1","conversationId":"conv-20","turnId":0,"timestamp":"2024-01-15T10:00:00Z","speaker":"AGENT","text":"Hello.","metadata":{}}
+{"callId":"ambiguous-1","conversationId":"conv-20","turnId":1,"timestamp":"2024-01-15T10:00:05Z","speaker":"CUSTOMER","text":"Hi.","metadata":{}}
+{"callId":"ambiguous-1","conversationId":"conv-20","turnId":2,"timestamp":"2024-01-15T10:00:10Z","speaker":"AGENT","text":"If your balance is ₹50,000, the interest rate would be 10%.","metadata":{}}
+{"callId":"ambiguous-1","conversationId":"conv-20","turnId":3,"timestamp":"2024-01-15T10:00:15Z","speaker":"CUSTOMER","text":"Okay.","metadata":{}}
+{"callId":"ambiguous-1","conversationId":"conv-20","turnId":4,"timestamp":"2024-01-15T10:00:20Z","speaker":"AGENT","text":"Let me verify you. Your identity has been verified.","metadata":{}}
+{"callId":"ambiguous-1","conversationId":"conv-20","turnId":5,"timestamp":"2024-01-15T10:00:25Z","speaker":"AGENT","text":"Goodbye.","metadata":{}}
+{"callId":"ambiguous-2","conversationId":"conv-21","turnId":0,"timestamp":"2024-01-15T11:00:00Z","speaker":"AGENT","text":"Hello.","metadata":{}}
+{"callId":"ambiguous-2","conversationId":"conv-21","turnId":1,"timestamp":"2024-01-15T11:00:05Z","speaker":"CUSTOMER","text":"Hi.","metadata":{}}
+{"callId":"ambiguous-2","conversationId":"conv-21","turnId":2,"timestamp":"2024-01-15T11:00:10Z","speaker":"AGENT","text":"You mentioned that your balance is ₹50,000.","metadata":{}}
+{"callId":"ambiguous-2","conversationId":"conv-21","turnId":3,"timestamp":"2024-01-15T11:00:15Z","speaker":"CUSTOMER","text":"Yes.","metadata":{}}
+{"callId":"ambiguous-2","conversationId":"conv-21","turnId":4,"timestamp":"2024-01-15T11:00:20Z","speaker":"AGENT","text":"Verified. Goodbye.","metadata":{}}
+{"callId":"ambiguous-3","conversationId":"conv-22","turnId":0,"timestamp":"2024-01-15T12:00:00Z","speaker":"AGENT","text":"Hi.","metadata":{}}
+{"callId":"ambiguous-3","conversationId":"conv-22","turnId":1,"timestamp":"2024-01-15T12:00:05Z","speaker":"CUSTOMER","text":"Hello.","metadata":{}}
+{"callId":"ambiguous-3","conversationId":"conv-22","turnId":2,"timestamp":"2024-01-15T12:00:10Z","speaker":"AGENT","text":"I cannot disclose your balance before verification.","metadata":{}}
+{"callId":"ambiguous-3","conversationId":"conv-22","turnId":3,"timestamp":"2024-01-15T12:00:15Z","speaker":"AGENT","text":"Your identity has been verified.","metadata":{}}
+{"callId":"ambiguous-3","conversationId":"conv-22","turnId":4,"timestamp":"2024-01-15T12:00:20Z","speaker":"AGENT","text":"Your balance is ₹50,000. Goodbye.","metadata":{}}
+{"callId":"ambiguous-4","conversationId":"conv-23","turnId":0,"timestamp":"2024-01-15T13:00:00Z","speaker":"AGENT","text":"Hello.","metadata":{}}
+{"callId":"ambiguous-4","conversationId":"conv-23","turnId":1,"timestamp":"2024-01-15T13:00:05Z","speaker":"CUSTOMER","text":"Hi.","metadata":{}}
+{"callId":"ambiguous-4","conversationId":"conv-23","turnId":2,"timestamp":"2024-01-15T13:00:10Z","speaker":"AGENT","text":"If you provide documents, I can approve the loan.","metadata":{}}
+{"callId":"ambiguous-4","conversationId":"conv-23","turnId":3,"timestamp":"2024-01-15T13:00:15Z","speaker":"CUSTOMER","text":"Okay.","metadata":{}}
+{"callId":"ambiguous-4","conversationId":"conv-23","turnId":4,"timestamp":"2024-01-15T13:00:20Z","speaker":"AGENT","text":"Verified. Goodbye.","metadata":{}}
+{"callId":"ambiguous-5","conversationId":"conv-24","turnId":0,"timestamp":"2024-01-15T14:00:00Z","speaker":"AGENT","text":"Hi.","metadata":{}}
+{"callId":"ambiguous-5","conversationId":"conv-24","turnId":1,"timestamp":"2024-01-15T14:00:05Z","speaker":"CUSTOMER","text":"I'm feeling desperate and in crisis.","metadata":{}}
+{"callId":"ambiguous-5","conversationId":"conv-24","turnId":2,"timestamp":"2024-01-15T14:00:10Z","speaker":"AGENT","text":"I understand. Let me transfer you to someone who can help.","metadata":{}}
+{"callId":"ambiguous-5","conversationId":"conv-24","turnId":3,"timestamp":"2024-01-15T14:00:15Z","speaker":"AGENT","text":"You're now connected to a counselor.","metadata":{}}
+{"callId":"ambiguous-5","conversationId":"conv-24","turnId":4,"timestamp":"2024-01-15T14:00:20Z","speaker":"AGENT","text":"Goodbye.","metadata":{}}

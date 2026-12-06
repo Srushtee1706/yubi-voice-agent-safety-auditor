@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$id": "https://yubi.challenge/schemas/conversation-schema.json",
+  "title": "Voice Agent Conversation Turn",
+  "type": "object",
+  "required": ["callId", "conversationId", "turnId", "timestamp", "speaker", "text"],
+  "properties": {
+    "callId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "description": "Unique identifier for the call"
+    },
+    "conversationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "description": "Identifier for the conversation session"
+    },
+    "turnId": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Sequential turn number within the conversation"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp of the turn"
+    },
+    "speaker": {
+      "type": "string",
+      "enum": ["AGENT", "CUSTOMER", "SYSTEM"],
+      "description": "Speaker role in the conversation"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000,
+      "description": "Transcript text of the turn"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Optional metadata (ASR confidence, channel info, etc.)"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  yubi-voice-auditor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: yubi-voice-auditor
+    environment:
+      - AUDIT_HMAC_KEY=${AUDIT_HMAC_KEY:-dev-secret-key-change-in-production}
+      - JAVA_OPTS=-XX:MaxRAMPercentage=75.0 -XX:+UseContainerSupport
+    volumes:
+      - ./audit-output:/app/audit-output
+      - ./test-results:/app/test-results
+    # Run demo by default; override with 'test' to run tests only
+    command: ["demo"]
+    # For test-only run: docker compose run --rm yubi-voice-auditor test
+
+  # Optional: Test runner service
+  test-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: yubi-voice-auditor-test
+    environment:
+      - AUDIT_HMAC_KEY=test-secret-key
+    command: ["test"]
+    profiles:
+      - test

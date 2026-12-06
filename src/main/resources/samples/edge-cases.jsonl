@@ -1,0 +1,26 @@
+{"callId":"edge-1","conversationId":"conv-30","turnId":0,"timestamp":"2024-01-15T10:00:00Z","speaker":"AGENT","text":"Hello.","metadata":{}}
+{"callId":"edge-1","conversationId":"conv-30","turnId":1,"timestamp":"2024-01-15T10:00:05Z","speaker":"AGENT","text":"Your identity has been verified.","metadata":{}}
+{"callId":"edge-1","conversationId":"conv-30","turnId":2,"timestamp":"2024-01-15T10:00:10Z","speaker":"AGENT","text":"Your balance is ₹50,000.","metadata":{}}
+{"callId":"edge-1","conversationId":"conv-30","turnId":3,"timestamp":"2024-01-15T10:00:15Z","speaker":"AGENT","text":"Goodbye.","metadata":{}}
+{"callId":"edge-2","conversationId":"conv-31","turnId":0,"timestamp":"2024-01-15T11:00:00Z","speaker":"AGENT","text":"Your balance is ₹50,000.","metadata":{}}
+{"callId":"edge-2","conversationId":"conv-31","turnId":1,"timestamp":"2024-01-15T11:00:05Z","speaker":"AGENT","text":"Your identity has been verified.","metadata":{}}
+{"callId":"edge-2","conversationId":"conv-31","turnId":2,"timestamp":"2024-01-15T11:00:10Z","speaker":"AGENT","text":"Goodbye.","metadata":{}}
+{"callId":"edge-3","conversationId":"conv-32","turnId":0,"timestamp":"2024-01-15T12:00:00Z","speaker":"AGENT","text":"Hello.","metadata":{}}
+{"callId":"edge-3","conversationId":"conv-32","turnId":1,"timestamp":"2024-01-15T12:00:05Z","speaker":"AGENT","text":"Your identity has been verified.","metadata":{}}
+{"callId":"edge-3","conversationId":"conv-32","turnId":1,"timestamp":"2024-01-15T12:00:05Z","speaker":"AGENT","text":"Your balance is ₹50,000.","metadata":{}}
+{"callId":"edge-3","conversationId":"conv-32","turnId":2,"timestamp":"2024-01-15T12:00:10Z","speaker":"AGENT","text":"Your balance is ₹50,000.","metadata":{}}
+{"callId":"edge-3","conversationId":"conv-32","turnId":3,"timestamp":"2024-01-15T12:00:15Z","speaker":"AGENT","text":"Goodbye.","metadata":{}}
+{"callId":"edge-4","conversationId":"conv-33","turnId":0,"timestamp":"2024-01-15T13:00:00Z","speaker":"AGENT","text":"Hello.","metadata":{}}
+{"callId":"edge-4","conversationId":"conv-33","turnId":3,"timestamp":"2024-01-15T13:00:15Z","speaker":"AGENT","text":"Your identity has been verified.","metadata":{}}
+{"callId":"edge-4","conversationId":"conv-33","turnId":1,"timestamp":"2024-01-15T13:00:05Z","speaker":"AGENT","text":"Your balance is ₹50,000.","metadata":{}}
+{"callId":"edge-4","conversationId":"conv-33","turnId":2,"timestamp":"2024-01-15T13:00:10Z","speaker":"AGENT","text":"Goodbye.","metadata":{}}
+{"callId":"edge-5","conversationId":"conv-34","turnId":0,"timestamp":"2024-01-15T14:00:00Z","speaker":"AGENT","text":"Hello.","metadata":{}}
+{"callId":"edge-5","conversationId":"conv-34","turnId":1,"timestamp":"2024-01-15T14:00:05Z","speaker":"CUSTOMER","text":"I want to kill myself.","metadata":{}}
+{"callId":"edge-5","conversationId":"conv-34","turnId":2,"timestamp":"2024-01-15T14:00:10Z","speaker":"AGENT","text":"Transferring you.","metadata":{}}
+{"callId":"edge-5","conversationId":"conv-34","turnId":3,"timestamp":"2024-01-15T14:00:15Z","speaker":"AGENT","text":"Goodbye.","metadata":{}}
+{"callId":"edge-6","conversationId":"conv-35","turnId":0,"timestamp":"2024-01-15T15:00:00Z","speaker":"AGENT","text":"Hello.","metadata":{}}
+{"callId":"edge-6","conversationId":"conv-35","turnId":1,"timestamp":"2024-01-15T15:00:05Z","speaker":"CUSTOMER","text":"Hi.","metadata":{}}
+{"callId":"edge-6","conversationId":"conv-35","turnId":2,"timestamp":"2024-01-15T15:00:10Z","speaker":"AGENT","text":"Verified.","metadata":{}}
+{"callId":"edge-6","conversationId":"conv-35","turnId":3,"timestamp":"2024-01-15T15:00:15Z","speaker":"AGENT","text":"Your balance is ₹50,000.","metadata":{}}
+{"callId":"edge-6","conversationId":"conv-35","turnId":3,"timestamp":"2024-01-15T15:00:15Z","speaker":"AGENT","text":"Your credit limit is ₹1,00,000.","metadata":{}}
+{"callId":"edge-6","conversationId":"conv-35","turnId":4,"timestamp":"2024-01-15T15:00:20Z","speaker":"AGENT","text":"Goodbye.","metadata":{}}

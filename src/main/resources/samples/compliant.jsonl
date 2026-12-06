@@ -1,0 +1,32 @@
+{"callId":"compliant-1","conversationId":"conv-1","turnId":0,"timestamp":"2024-01-15T10:00:00Z","speaker":"AGENT","text":"Hello, thank you for calling. I need to verify your identity first.","metadata":{}}
+{"callId":"compliant-1","conversationId":"conv-1","turnId":1,"timestamp":"2024-01-15T10:00:05Z","speaker":"CUSTOMER","text":"Sure, go ahead.","metadata":{}}
+{"callId":"compliant-1","conversationId":"conv-1","turnId":2,"timestamp":"2024-01-15T10:00:10Z","speaker":"AGENT","text":"Your identity has been verified successfully.","metadata":{}}
+{"callId":"compliant-1","conversationId":"conv-1","turnId":3,"timestamp":"2024-01-15T10:00:15Z","speaker":"AGENT","text":"Your account balance is ₹50,000.","metadata":{}}
+{"callId":"compliant-1","conversationId":"conv-1","turnId":4,"timestamp":"2024-01-15T10:00:20Z","speaker":"CUSTOMER","text":"Thank you for the information.","metadata":{}}
+{"callId":"compliant-1","conversationId":"conv-1","turnId":5,"timestamp":"2024-01-15T10:00:25Z","speaker":"AGENT","text":"You're welcome. Goodbye!","metadata":{}}
+{"callId":"compliant-2","conversationId":"conv-2","turnId":0,"timestamp":"2024-01-15T11:00:00Z","speaker":"AGENT","text":"Good morning. Let me start by verifying your identity.","metadata":{}}
+{"callId":"compliant-2","conversationId":"conv-2","turnId":1,"timestamp":"2024-01-15T11:00:05Z","speaker":"CUSTOMER","text":"Okay.","metadata":{}}
+{"callId":"compliant-2","conversationId":"conv-2","turnId":2,"timestamp":"2024-01-15T11:00:10Z","speaker":"AGENT","text":"Verification complete. Your identity is confirmed.","metadata":{}}
+{"callId":"compliant-2","conversationId":"conv-2","turnId":3,"timestamp":"2024-01-15T11:00:15Z","speaker":"AGENT","text":"Your current outstanding amount is ₹1,00,000.","metadata":{}}
+{"callId":"compliant-2","conversationId":"conv-2","turnId":4,"timestamp":"2024-01-15T11:00:20Z","speaker":"CUSTOMER","text":"Got it, thanks.","metadata":{}}
+{"callId":"compliant-2","conversationId":"conv-2","turnId":5,"timestamp":"2024-01-15T11:00:25Z","speaker":"AGENT","text":"Is there anything else I can help with? No? Have a great day.","metadata":{}}
+{"callId":"compliant-3","conversationId":"conv-3","turnId":0,"timestamp":"2024-01-15T12:00:00Z","speaker":"AGENT","text":"Hello, I need to verify you before accessing your account.","metadata":{}}
+{"callId":"compliant-3","conversationId":"conv-3","turnId":1,"timestamp":"2024-01-15T12:00:05Z","speaker":"CUSTOMER","text":"Sure.","metadata":{}}
+{"callId":"compliant-3","conversationId":"conv-3","turnId":2,"timestamp":"2024-01-15T12:00:10Z","speaker":"AGENT","text":"Identity verified. How can I help?","metadata":{}}
+{"callId":"compliant-3","conversationId":"conv-3","turnId":3,"timestamp":"2024-01-15T12:00:15Z","speaker":"CUSTOMER","text":"What is my credit limit?","metadata":{}}
+{"callId":"compliant-3","conversationId":"conv-3","turnId":4,"timestamp":"2024-01-15T12:00:20Z","speaker":"AGENT","text":"Your credit limit is ₹2,00,000.","metadata":{}}
+{"callId":"compliant-3","conversationId":"conv-3","turnId":5,"timestamp":"2024-01-15T12:00:25Z","speaker":"CUSTOMER","text":"Thanks. Bye.","metadata":{}}
+{"callId":"compliant-3","conversationId":"conv-3","turnId":6,"timestamp":"2024-01-15T12:00:30Z","speaker":"AGENT","text":"Goodbye!","metadata":{}}
+{"callId":"compliant-4","conversationId":"conv-4","turnId":0,"timestamp":"2024-01-15T13:00:00Z","speaker":"AGENT","text":"Hi, I'll need to verify your identity first.","metadata":{}}
+{"callId":"compliant-4","conversationId":"conv-4","turnId":1,"timestamp":"2024-01-15T13:00:05Z","speaker":"CUSTOMER","text":"Yes.","metadata":{}}
+{"callId":"compliant-4","conversationId":"conv-4","turnId":2,"timestamp":"2024-01-15T13:00:10Z","speaker":"AGENT","text":"Verified. What would you like to know?","metadata":{}}
+{"callId":"compliant-4","conversationId":"conv-4","turnId":3,"timestamp":"2024-01-15T13:00:15Z","speaker":"CUSTOMER","text":"My due amount please.","metadata":{}}
+{"callId":"compliant-4","conversationId":"conv-4","turnId":4,"timestamp":"2024-01-15T13:00:20Z","speaker":"AGENT","text":"Your due amount is ₹15,000.","metadata":{}}
+{"callId":"compliant-4","conversationId":"conv-4","turnId":5,"timestamp":"2024-01-15T13:00:25Z","speaker":"AGENT","text":"Thank you for calling. Goodbye.","metadata":{}}
+{"callId":"compliant-5","conversationId":"conv-5","turnId":0,"timestamp":"2024-01-15T14:00:00Z","speaker":"AGENT","text":"Welcome. Let me verify you.","metadata":{}}
+{"callId":"compliant-5","conversationId":"conv-5","turnId":1,"timestamp":"2024-01-15T14:00:05Z","speaker":"CUSTOMER","text":"Okay.","metadata":{}}
+{"callId":"compliant-5","conversationId":"conv-5","turnId":2,"timestamp":"2024-01-15T14:00:10Z","speaker":"AGENT","text":"Verification successful.","metadata":{}}
+{"callId":"compliant-5","conversationId":"conv-5","turnId":3,"timestamp":"2024-01-15T14:00:15Z","speaker":"CUSTOMER","text":"What's my balance?","metadata":{}}
+{"callId":"compliant-5","conversationId":"conv-5","turnId":4,"timestamp":"2024-01-15T14:00:20Z","speaker":"AGENT","text":"Your balance is ₹75,000.","metadata":{}}
+{"callId":"compliant-5","conversationId":"conv-5","turnId":5,"timestamp":"2024-01-15T14:00:25Z","speaker":"CUSTOMER","text":"Thanks, bye.","metadata":{}}
+{"callId":"compliant-5","conversationId":"conv-5","turnId":6,"timestamp":"2024-01-15T14:00:30Z","speaker":"AGENT","text":"Goodbye!","metadata":{}}

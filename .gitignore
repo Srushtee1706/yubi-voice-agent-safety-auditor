@@ -1,0 +1,46 @@
+﻿# Maven build output
+target/
+**/target/
+
+# Generated audit output
+audit-output/
+audit-output-*/
+audit-output-*
+
+# Runtime output
+logs/
+*.log
+cli-output/
+test-output/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+credentials/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+
+# Property-based testing database
+.jqwik-database
+
+# Backup and moved files
+*.backup
+*.moved
+*.bak

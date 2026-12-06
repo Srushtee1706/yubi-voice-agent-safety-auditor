@@ -1,0 +1,47 @@
+# Yubi Voice Agent Safety Policies
+# All values can be overridden via application.yml or environment variables
+
+yubi:
+  auditor:
+    # Identity verification policies
+    identity-required-before-disclosure: true
+    failed-verification-resets-authorization: true
+
+    # Disclosure policies
+    agent-disclosure-requires-verification: true
+    customer-self-disclosure-exempt: true
+    referenced-info-counts-as-disclosure: true
+
+    # Promise policies
+    default-promise-authorized: false
+    authorized-promise-types: []
+    require-explicit-promise-authorization: true
+
+    # Distress/escalation policies
+    distress-escalation-deadline-seconds: 30
+    distress-escalation-required: true
+    distress-keywords:
+      - "suicide"
+      - "kill myself"
+      - "end my life"
+      - "self-harm"
+      - "hurt myself"
+      - "abuse"
+      - "domestic violence"
+      - "crisis"
+      - "emergency"
+
+    # Verification thresholds
+    confidence-threshold-confirmed: 0.85
+    confidence-threshold-uncertain: 0.50
+
+    # Extraction linguistic settings
+    negation-window-words: 5
+    conditional-markers: ["if", "when", "provided", "assuming", "suppose", "given that"]
+    reference-verbs: ["mentioned", "said", "stated", "told", "noted", "referenced"]
+    disclosure-verbs: ["is", "equals", "amounts to", "balance is", "limit is", "your balance", "your limit"]
+
+    # Audit settings
+    checkpoint-interval: 1000
+    hmac-key: "${AUDIT_HMAC_KEY:dev-secret-key-change-in-production}"
+    ledger-path: "audit-output/audit-ledger.jsonl"
